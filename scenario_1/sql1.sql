@@ -9,7 +9,6 @@
 
 -- create audit policy on salary
 
-FGA policy: (sys)
 BEGIN
   DBMS_FGA.ADD_POLICY(
     object_schema => 'HR',
@@ -30,8 +29,7 @@ ALTER SYSTEM SET audit_sys_operations = TRUE SCOPE=SPFILE;
 shutdown immediate;
 startup;
 
-Select * from UNIFIED_AUDIT_TRAIL 
-where AUDIT_TYPE = FineGrainedAudit;
+
 
 SELECT 
     DBUSERNAME, 
@@ -47,20 +45,8 @@ ORDER BY EVENT_TIMESTAMP DESC;
 
 select * from AUDSYS.AUD$UNIFIED;
 
--- create an audit policy that logs all database connections off working
-BEGIN
-  DBMS_FGA.ADD_POLICY(
-   object_schema      => 'HR',
-   object_name        => 'EMPLOYEES',
-   policy_name        => 'chk_hr_employees',
-   audit_condition   => '' TO_CHAR(SYSDATE, ''DY'', ''NLS_DATE_LANGUAGE=ENGLISH'') IN (''SAT'', ''SUN'') AND SYS_CONTEXT(''USERENV'', ''SESSION_USER'') = ''HR'',
-   audit_column       => 'SALARY',
-   enable             =>  TRUE,
-   statement_types    => 'INSERT, UPDATE, SELECT, DELETE');
-END;
-/
 
--- enable the policy
 
+dba_fga_audit_trail
 
 
