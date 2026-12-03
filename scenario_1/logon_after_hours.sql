@@ -80,9 +80,7 @@ BEGIN
 END;
 /
 
--- ----------------------------------------------------------------
--- 5. CREATE THE LOGON TRIGGER
--- ----------------------------------------------------------------
+
 -- FGA does not receive a database LOGON event directly.  This trigger
 -- executes a SELECT against the dummy table after every successful logon.
 -- FGA evaluates the time condition and calls the handler only when true.
@@ -101,9 +99,6 @@ EXCEPTION
 END;
 /
 
--- ----------------------------------------------------------------
--- 6. VERIFY THE OBJECTS
--- ----------------------------------------------------------------
 
 SELECT policy_name, enabled
 FROM dba_audit_policies
@@ -119,3 +114,5 @@ SELECT COUNT(*) FROM audit_owner.logon_audit_dummy;
 SELECT *
 FROM audit_owner.login_audit
 ORDER BY logon_time DESC;
+
+

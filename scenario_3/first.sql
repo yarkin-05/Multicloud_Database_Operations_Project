@@ -20,7 +20,6 @@ WHERE EMPLOYEE_ID = 100;
 
 
 -- Identify the blocking sessions and the objects they are locking
-
 SELECT blocking_session, sid, serial#, wait_class, seconds_in_wait 
 FROM   v$session
 WHERE  blocking_session IS NOT NULL;

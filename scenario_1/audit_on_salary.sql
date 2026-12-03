@@ -8,7 +8,6 @@
 -- ============================================================
 
 -- create audit policy on salary
-
 BEGIN
   DBMS_FGA.ADD_POLICY(
     object_schema => 'HR',
@@ -22,14 +21,11 @@ END;
 /
 
 
-
 -- enable policy for all sys user
 ALTER SYSTEM SET audit_sys_operations = TRUE SCOPE=SPFILE;
 
 shutdown immediate;
 startup;
-
-
 
 SELECT 
     DBUSERNAME, 
@@ -43,10 +39,8 @@ FROM UNIFIED_AUDIT_TRAIL
 WHERE FGA_POLICY_NAME = 'SALARY_ACCESS_POLICY'
 ORDER BY EVENT_TIMESTAMP DESC;
 
-select * from AUDSYS.AUD$UNIFIED;
+CREATE AUDIT POLICY audit_salary_access_pol
+ACTIONS SELECT
+ON HR.EMPLOYEES;
 
-
-
-dba_fga_audit_trail
-
-
+AUDIT POLICY audit_salary_access_pol BY SYS;
